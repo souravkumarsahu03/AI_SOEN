@@ -1,0 +1,10 @@
+{
+  "name": "ai-soen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "test": "echo \"No tests specified\""
+  }
+}
