@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <link
@@ -11,16 +12,14 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0"
   />
-  <title>AI Agent</title>
-  <link
-    rel="stylesheet"
-    href="/cdn/@highlightjs/cdn-assets@11.9.0/styles/nord.min.css"
-  />
-  <script
-    crossorigin
-    src="/cdn/@highlightjs/cdn-assets@11.9.0/highlight.min.js"
-  ></script>
+  <title>AI SOEN — AI pair programmer</title>
+  <!--
+    highlight.js used to be pulled from a /cdn path that only existed as a Vite
+    dev-server proxy, so syntax highlighting silently broke in any production
+    build. It is imported and bundled in main.jsx instead.
+  -->
 </head>
+
 <body>
   <div id="root"></div>
   <script
@@ -28,4 +27,5 @@
     src="/src/main.jsx"
   ></script>
 </body>
+
 </html>

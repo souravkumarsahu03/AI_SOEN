@@ -16,9 +16,10 @@ const userSchema = new mongoose.Schema({
 
     password: {
         type: String,
+        required: true,
         select: false,
     }
-})
+}, { timestamps: true })
 
 
 userSchema.statics.hashPassword = async function (password) {
@@ -29,9 +30,14 @@ userSchema.methods.isValidPassword = async function (password) {
     return await bcrypt.compare(password, this.password);
 }
 
+/**
+ * The id is part of the payload so authenticated requests can identify the user
+ * without a second lookup. Without it `req.user._id` is undefined, which
+ * silently turned ownership queries into "match any user".
+ */
 userSchema.methods.generateJWT = function () {
     return jwt.sign(
-        { email: this.email },
+        { _id: this._id, email: this.email },
         process.env.JWT_SECRET,
         { expiresIn: '24h' }
     );

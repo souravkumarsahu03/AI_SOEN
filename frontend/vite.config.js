@@ -5,16 +5,17 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [ react() ],
   server: {
+    // WebContainer requires a cross-origin isolated page (SharedArrayBuffer).
+    // A deployment must send these same two headers or "Run" will not boot.
     headers: {
       "Cross-Origin-Embedder-Policy": "require-corp",
       "Cross-Origin-Opener-Policy": "same-origin"
-    },
-    proxy: {
-      '/cdn': {
-        target: 'https://unpkg.com',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/cdn/, '')
-      }
+    }
+  },
+  preview: {
+    headers: {
+      "Cross-Origin-Embedder-Policy": "require-corp",
+      "Cross-Origin-Opener-Policy": "same-origin"
     }
   }
 })
